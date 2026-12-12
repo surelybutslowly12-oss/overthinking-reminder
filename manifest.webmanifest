@@ -1,0 +1,26 @@
+{
+  "background_color": "#ffffff",
+  "description": "Press the button, get one of your own reminders, start a short timer.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icons/icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "any",
+      "src": "icons/icon-maskable.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "en",
+  "name": "Overthinking reminder",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "Overthinking",
+  "start_url": ".",
+  "theme_color": "#ffffff"
+}

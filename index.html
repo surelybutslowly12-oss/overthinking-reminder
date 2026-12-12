@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overthinking reminder</title>
+<meta name="description" content="Press the button, get one of your own reminders, start a short timer.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Overthinking">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAMFBMVEX////7+/v4+Pjv7+/b29vHx8e5ubmsrKyRkZF8fHxgYGBJSUk4ODgjIyMVFRUREREJjcaSAAACsElEQVR42u2ZvUscQRTA99S989CENPZaiI3FFYKlB5ZCDNjYabVYiGgnWmggaOdHJSjk8g8kfnU2CjYqB4KFWHhYqCCIXqFi4p2OyoE7u9mZnZk3zxB4v/KG/TH35s3XG8chCIIgCIIgCIIgCIL4P2kYXcwXrgv5jYUeu+KWpSJ7Y++bPXH1GCd+ZSdryVzzi4UpjVgxu5vsbx6/2ujzMoui3A82J2ZYNKUMVN3FRBwCzckToZrNw9QzYjN7aISYa5mMdYg6J1WXM1idZmzVXD0Uo34wny3FGDWbNFW3BjSX051NbQM/A7+dWRnEo8qYJcYDA2mYfy4fj4s3ySDvnjNT1/Hd81foqmV4RCY4xZogJc1yJLHPLXOBmM5y7i8m6hQn2A60pLmWH8BQP2WF/+fURN3tf/8n1PTZb/oNzOqDUBMXkcdPBqPIbQLD4dNDETSOrqxnOdCkSYtDHRiHLX11vf/1rSx7bvXVHbKOcRPyXl/dJwtnjSxasXCzOeKg5KdPSV/NrW8ZWeuTfmL7k7ks/0/6B+IT6cI5AZgzVfKB6hNP1fjdXL4CdQB29aQ8cz8CZjq3EdxFNH8AbAYp+VSux1PXAdS1yuoVgPoGT22714ixfp8MsZ3XiLMRcQ2plq983YCVD3G9xtxlEPdGxB0d8RyCeHpCPPMhnlQRz9eItwLEuwzmDQzx3oh420W8oyNWFoT1kBy8HuIytCoOYu0pXDGb6mxq6w1WzM7fp86X9Lx+sxyJrU56L9irqa6FzDpujUqwrjqtXL9OVtQa0Z5Vrbp7nm63U6pvBfpq5RcOA3Xiu+hdJgtVq74mmagV38CM1I6r8nKnn3yVs0H4vXE34uBr0ulX2uNfSU3VjtM8upQvXF8di992Tc0qdzb9SBMEQRAEQRAEQRAEQfwrngHPuudRLCXR1AAAAABJRU5ErkJggg==">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 1. Home -->
+<section class="screen" id="screen-home">
+  <header class="topbar">
+    <span class="micro">(01)</span>
+    <button class="micro linklike" id="home-manage" type="button">My reminders&nbsp;&rarr;</button>
+  </header>
+  <div class="home-body">
+    <h1 class="headline">Overthinking<br><span class="grey">again?</span></h1>
+    <p class="small-text" id="home-small-text" hidden></p>
+  </div>
+  <button class="btn btn-primary btn-big" id="home-start" type="button">
+    <span>I'm overthinking again</span><span aria-hidden="true">&rarr;</span>
+  </button>
+</section>
+
+<!-- 2. Reminder -->
+<section class="screen" id="screen-reminder" hidden>
+  <header class="topbar">
+    <button class="back" data-go="home" type="button" aria-label="Back">&larr;</button>
+    <span class="micro">(02)</span>
+    <span class="micro" id="reminder-counter"></span>
+  </header>
+  <div class="reminder-body">
+    <p class="reminder-text" id="reminder-text"></p>
+  </div>
+  <div class="stack">
+    <button class="btn btn-primary btn-big" id="reminder-do" type="button">
+      <span>Okay, I'll do it</span><span aria-hidden="true">&rarr;</span>
+    </button>
+    <button class="btn btn-secondary btn-big" id="reminder-more" type="button">Other more</button>
+  </div>
+</section>
+
+<!-- 3. Timer setup -->
+<section class="screen" id="screen-setup" hidden>
+  <header class="topbar">
+    <button class="back" data-go="reminder" type="button" aria-label="Back">&larr;</button>
+    <span class="micro">(03)</span>
+    <span class="micro">Focus</span>
+  </header>
+  <div class="setup-body">
+    <label class="micro label" for="task-input">This round</label>
+    <input class="task-input" id="task-input" type="text" autocomplete="off">
+    <div class="tiles" role="radiogroup" aria-label="Minutes">
+      <button class="tile" type="button" data-minutes="5" role="radio" aria-checked="true">
+        <span class="tile-num">5</span><span class="micro">Minutes</span>
+      </button>
+      <button class="tile" type="button" data-minutes="15" role="radio" aria-checked="false">
+        <span class="tile-num">15</span><span class="micro">Minutes</span>
+      </button>
+      <button class="tile" type="button" data-minutes="25" role="radio" aria-checked="false">
+        <span class="tile-num">25</span><span class="micro">Minutes</span>
+      </button>
+    </div>
+  </div>
+  <button class="btn btn-primary btn-big" id="setup-start" type="button">
+    <span>Start</span><span aria-hidden="true">&rarr;</span>
+  </button>
+</section>
+
+<!-- 4. Timer running -->
+<section class="screen" id="screen-timer" hidden>
+  <header class="topbar">
+    <span class="micro" id="timer-kind">Focus</span>
+    <span class="micro">(03)</span>
+    <span class="micro" id="timer-total"></span>
+  </header>
+  <div class="timer-body">
+    <p class="timer-task" id="timer-task"></p>
+    <p class="timer-clock" id="timer-clock">05:00</p>
+    <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+  <div class="stack">
+    <button class="btn btn-primary btn-big" id="timer-pause" type="button">Pause</button>
+    <button class="btn btn-secondary btn-big" id="timer-end" type="button">End</button>
+  </div>
+</section>
+
+<!-- 5. Done -->
+<section class="screen" id="screen-done" hidden>
+  <header class="topbar">
+    <span class="micro">(03)</span>
+    <span class="micro" id="done-count"></span>
+  </header>
+  <div class="done-body">
+    <h2 class="headline headline-md" id="done-title">Done.<br><span class="grey">That counts.</span></h2>
+    <p class="small-text" id="done-message"></p>
+  </div>
+  <div class="stack">
+    <button class="btn btn-primary btn-big" id="done-break" type="button">
+      <span>Break 5 min</span><span aria-hidden="true">&rarr;</span>
+    </button>
+    <button class="btn btn-secondary btn-big" id="done-again" type="button">One more round</button>
+    <button class="btn btn-ghost btn-big" id="done-home" type="button">Home</button>
+  </div>
+</section>
+
+<!-- 6. Manage -->
+<section class="screen" id="screen-manage" hidden>
+  <header class="topbar">
+    <button class="back" data-go="home" type="button" aria-label="Back">&larr;</button>
+    <span class="micro">(04)</span>
+    <span class="micro" id="manage-count"></span>
+  </header>
+  <h2 class="headline headline-md manage-title">My <span class="grey">reminders</span></h2>
+
+  <div class="forms">
+    <form class="form-block" id="new-line-form">
+      <div class="form-head">
+        <label class="micro label" for="new-line-input">New line</label>
+        <div class="segmented segmented-sm" id="new-line-mode" role="radiogroup" aria-label="New line mode">
+          <button type="button" data-mode="order" class="seg seg-active" role="radio" aria-checked="true">In order</button>
+          <button type="button" data-mode="shuffle" class="seg" role="radio" aria-checked="false">Shuffle</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <input class="text-input" id="new-line-input" type="text" autocomplete="off"
+               placeholder="Write a line to yourself">
+        <button class="btn btn-primary btn-sm" type="submit">Add</button>
+      </div>
+    </form>
+
+    <form class="form-block" id="small-text-form">
+      <div class="form-head">
+        <label class="micro label" for="small-text-input">Small text</label>
+      </div>
+      <div class="form-row">
+        <input class="text-input" id="small-text-input" type="text" autocomplete="off"
+               placeholder="Shown under the home title. Blank = nothing.">
+        <button class="btn btn-secondary btn-sm" type="submit">Save</button>
+      </div>
+    </form>
+
+    <div class="transfer-links">
+      <button class="micro linklike" id="export-toggle" type="button">Export</button>
+      <span class="micro dot">&middot;</span>
+      <button class="micro linklike" id="import-toggle" type="button">Import</button>
+      <span class="micro transfer-status" id="transfer-status" role="status"></span>
+    </div>
+    <div class="transfer-panel" id="transfer-panel" hidden>
+      <textarea id="transfer-text" rows="4" spellcheck="false"
+        placeholder="Export fills this in. To import, paste exported JSON here."></textarea>
+      <div class="form-row">
+        <button class="btn btn-secondary btn-sm" id="transfer-download" type="button">Download JSON</button>
+        <button class="btn btn-primary btn-sm" id="transfer-import" type="button">Import this</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="list-wrap">
+    <p class="empty-hint" id="empty-hint" hidden>
+      No lines yet. Add your first line above — the thing you want to hear
+      when you catch yourself overthinking.
+    </p>
+    <ol class="reminder-list" id="reminder-list"></ol>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
